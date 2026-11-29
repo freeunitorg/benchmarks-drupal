@@ -6,7 +6,10 @@
 # --build-arg BASE=php:8.5.11-cli-alpine builds the same source against musl, which is
 # what the libc question needs.  Only the package manager differs.
 ARG FREEUNIT_REF=1.37.0
-ARG FREEUNIT_SHA256=8ae237d5a32d77bb8a7426d844ce75aeb18583a4e47318f55e17839d865fad8c
+# An archive digest for the ref above. Empty means "not pinned": a tagged release
+# build passes its own digest through scripts/build-release-image.sh, and 1.37.0
+# keeps the digest it has always been built with.
+ARG FREEUNIT_SHA256=
 # Extra ./configure --cc-opt value, empty by default: experiment images build the
 # same commit with different optimization (-O2, -Os, LTO) without editing this file.
 ARG CC_OPT=
@@ -29,12 +32,15 @@ RUN set -eux; \
         apt-get install -y --no-install-recommends build-essential curl ca-certificates \
             libssl-dev libpcre2-dev zlib1g-dev libzstd-dev libbrotli-dev; \
     fi; \
+    if [ -n "$FREEUNIT_SHA256" ]; then _sha=$FREEUNIT_SHA256; \
+    elif [ "$FREEUNIT_REF" = "1.37.0" ]; then _sha=8ae237d5a32d77bb8a7426d844ce75aeb18583a4e47318f55e17839d865fad8c; \
+    else _sha=; fi; \
     if [ "$FREEUNIT_REF" = "1.37.0" ]; then \
         curl -fsSL "https://github.com/freeunitorg/freeunit/archive/refs/tags/${FREEUNIT_REF}.tar.gz" -o /tmp/freeunit.tar.gz; \
-        echo "${FREEUNIT_SHA256}  /tmp/freeunit.tar.gz" | sha256sum -c -; \
     else \
         curl -fsSL "https://github.com/freeunitorg/freeunit/archive/${FREEUNIT_REF}.tar.gz" -o /tmp/freeunit.tar.gz; \
     fi; \
+    [ -z "$_sha" ] || echo "${_sha}  /tmp/freeunit.tar.gz" | sha256sum -c -; \
     mkdir /usr/src/freeunit; \
     tar -xzf /tmp/freeunit.tar.gz -C /usr/src/freeunit --strip-components=1; \
     cd /usr/src/freeunit; \

@@ -1,0 +1,21 @@
+# Symfony 7.4 front page over MariaDB, same cell as v4-symfony.
+JOB=v5-symfony
+ISSUE=https://github.com/freeunitorg/benchmarks-drupal
+PHASES="null ab"
+WORKLOAD=symfony-front
+RUNTIME_A=freeunit-1372
+RUNTIME_B=freeunit-1373
+SITE=symfony
+DB=mysql
+CONNS=32
+WARM=3
+DUR=10
+REPS=4
+PERF=1
+SERVER_CPUS=9,10,11
+LOAD_CPUS=21,22,23
+DB_CPUS=18
+PRIMARY=s_instructions
+NULL_LIMIT_PCT=5
+EXPECT="1.37.3 carries no per-request cost change against 1.37.2"
+FALSIFY="a delta outside the null band"
