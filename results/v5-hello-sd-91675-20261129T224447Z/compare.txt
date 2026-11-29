@@ -1,0 +1,21 @@
+NO CLAIM php-hello-c32: inside the noise, no claim (B is 1.5 percent more server instructions per request, null band 1.4, 11 of 16 cells agree)
+job v5-hello  run v5-hello-sd-91675-20261129T224447Z  A None ()  B None ()  governor performance/performance  
+phase cell           metric                       A mean       B mean   delta%             95% CI   band  agree  verdict
+null  php-hello-c32  s_instructions           209047.142   209529.197    +0.24     [-0.97, +1.44]   1.44  10/16  PASS
+null  php-hello-c32  db_us                         0.000        0.000      n/a                n/a    n/a   0/16  NO DATA
+null  php-hello-c32  p50_ms                        2.205        2.210    +0.24     [-1.89, +2.37]   2.37   7/16  PASS
+null  php-hello-c32  p99_ms                        6.458        6.883    +6.28    [-6.73, +19.28]  19.28  10/16  NOISY
+null  php-hello-c32  rps                       13425.375    13245.163    -1.35     [-4.48, +1.78]   4.48  11/16  PASS
+null  php-hello-c32  s_cs                          6.015        6.076    +1.10     [-3.15, +5.34]   5.34   9/16  NOISY
+null  php-hello-c32  s_cycles                 417993.204   422375.284    +1.03     [-2.07, +4.14]   4.14  11/16  PASS
+null  php-hello-c32  s_migrations                  0.013        0.018   +53.06  [-44.89, +151.01] 151.01  10/16  NOISY
+null  php-hello-c32  server_us                   147.338      149.037    +1.14     [-2.35, +4.63]   4.63  11/16  PASS
+ab    php-hello-c32  s_instructions           206704.180   209762.933    +1.48     [+0.16, +2.80]   1.44  11/16  NO CLAIM
+ab    php-hello-c32  db_us                         0.000        0.000      n/a                n/a    n/a   0/16  NO DATA
+ab    php-hello-c32  p50_ms                        2.175        2.235    +2.76     [+0.87, +4.66]   2.37  13/16  CLAIM
+ab    php-hello-c32  p99_ms                        5.758        7.370   +28.09   [+18.07, +38.11]  19.28  16/16  NOISY
+ab    php-hello-c32  rps                       13853.266    12941.616    -6.57     [-8.61, -4.53]   4.48  16/16  CLAIM
+ab    php-hello-c32  s_cs                          5.794        6.072    +4.87     [+0.51, +9.23]   5.34  10/16  NOISY
+ab    php-hello-c32  s_cycles                 403166.150   431966.375    +7.15     [+4.98, +9.32]   4.14  16/16  CLAIM
+ab    php-hello-c32  s_migrations                  0.019        0.018    -5.33   [-78.65, +67.99] 151.01   7/16  NOISY
+ab    php-hello-c32  server_us                   141.343      152.269    +7.74    [+5.10, +10.38]   4.63  16/16  CLAIM
