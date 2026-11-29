@@ -1,0 +1,25 @@
+# aarch64 release check: the two-OCPU box has no PMU, so server_us is the primary.
+# Same cell as the 1.37.1 arm-h2 run: framework-free PHP, c32, one core for the
+# server and one for the load generator. Both images must be built on this host
+# (scripts/build-release-image.sh), because the tag is per-architecture.
+JOB=v5-arm-hello
+ISSUE=https://github.com/freeunitorg/benchmarks-drupal
+PHASES="null ab"
+WORKLOAD=php-hello
+RUNTIME_A=freeunit-1372
+RUNTIME_B=freeunit-1373
+SITE=hello
+NO_DB=1
+CONNS=32
+WARM=2
+DUR=10
+REPS=4
+PERF=0
+SERVER_CPUS=0
+LOAD_CPUS=1
+DB_CPUS=
+PRIMARY=server_us
+NULL_LIMIT_PCT=5
+OHA=/home/alpine/bin/oha
+EXPECT="1.37.3 carries no per-request cost change against 1.37.2 on aarch64"
+FALSIFY="a delta outside the null band"

@@ -68,6 +68,8 @@ RUNTIME_TITLE = {
     "freeunit-1371-tuned": "FreeUnit 1.37.1 (12-thread tuning)",
     "freeunit-1372": "FreeUnit 1.37.2",
     "freeunit-1372-tuned": "FreeUnit 1.37.2 (12-thread tuning)",
+    "freeunit-1373": "FreeUnit 1.37.3",
+    "freeunit-1373-tuned": "FreeUnit 1.37.3 (12-thread tuning)",
     "apache": "Apache + mod_php",
 }
 
@@ -634,6 +636,7 @@ RELEASE_OF = {
     "freeunit": "1.37.0", "freeunit-tuned": "1.37.0",
     "freeunit-1371": "1.37.1", "freeunit-1371-tuned": "1.37.1",
     "freeunit-1372": "1.37.2", "freeunit-1372-tuned": "1.37.2",
+    "freeunit-1373": "1.37.3", "freeunit-1373-tuned": "1.37.3",
 }
 RELEASE_ORDER = ["1.37.0", "1.37.1", "1.37.2", "1.37.3"]
 

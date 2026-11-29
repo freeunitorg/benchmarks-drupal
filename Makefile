@@ -18,6 +18,7 @@ help:
 	@echo "make build                build the three runtime images on the host"
 	@echo "make site SITE=11.4       build and install a Drupal site (demo_umami)"
 	@echo "make bench JOB=...        run one bench job (claim, gate, cells, compare)"
+	@echo "make release-image VERSION=1.37.3   build a tagged release image, digest checked"
 	@echo "make ticks RUNTIME=... ARM=A|B TICKS=20   cron/queue arms"
 	@echo "make report               render public/ (index + one page per family)"
 	@echo "make pull                 copy results back from the host"
@@ -37,6 +38,11 @@ site: sync
 
 bench: sync
 	$(SSH) "cd $(REMOTE_ROOT) && RUNROOT=$(RUNROOT) bench/run.sh $(JOB)"
+
+# Build one tagged release with its archive sha256 checked. The version has to be in
+# scripts/build-release-image.sh; an unlisted tag is refused rather than built unpinned.
+release-image: sync
+	$(SSH) "cd $(REMOTE_ROOT) && scripts/build-release-image.sh $(VERSION)"
 
 ticks: sync
 	$(SSH) "cd $(REMOTE_ROOT) && RUNROOT=$(RUNROOT) bench/tick.sh $(RUNTIME) $(ARM) $(TICKS)"

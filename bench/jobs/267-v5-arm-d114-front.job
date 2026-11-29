@@ -1,0 +1,25 @@
+# aarch64 release check on the Drupal front page, the cell the 1.37.3 request-target
+# and header changes are on. Same shape as the 1.37.2 arm-d2 run: two OCPUs, no PMU,
+# server_us primary, sqlite. Both images must be built on this host (per-architecture
+# tags) with scripts/build-release-image.sh.
+JOB=v5-arm-d114-front
+ISSUE=https://github.com/freeunitorg/benchmarks-drupal
+PHASES="null ab"
+WORKLOAD=drupal-front
+RUNTIME_A=freeunit-1372
+RUNTIME_B=freeunit-1373
+SITE=11.4
+DB=sqlite
+CONNS=32
+WARM=2
+DUR=10
+REPS=4
+PERF=0
+SERVER_CPUS=0
+LOAD_CPUS=1
+DB_CPUS=
+PRIMARY=server_us
+NULL_LIMIT_PCT=5
+OHA=/home/alpine/bin/oha
+EXPECT="1.37.3 carries no per-request cost change against 1.37.2 on aarch64"
+FALSIFY="a delta outside the null band"
