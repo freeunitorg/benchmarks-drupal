@@ -1,0 +1,21 @@
+NO CLAIM drupal-auth-c32: inside the noise, no claim (B is 0.0 percent less server instructions per request, null band 0.0, 11 of 16 cells agree)
+job v5-d120-auth  run v5-d120-auth-x86-48t-shared-20261203T042654Z  A None ()  B None ()  governor schedutil/unknown  
+phase cell           metric                       A mean       B mean   delta%             95% CI   band  agree  verdict
+null  drupal-auth-c32 s_instructions         54743333.006 54748003.261    +0.01     [-0.02, +0.04]   0.04  10/16  PASS
+null  drupal-auth-c32 db_us                         0.000        0.000      n/a                n/a    n/a   0/16  NO DATA
+null  drupal-auth-c32 p50_ms                      266.536      266.615    +0.03     [-1.52, +1.59]   1.59   8/16  PASS
+null  drupal-auth-c32 p99_ms                      392.091      400.214    +2.07     [-5.75, +9.88]   9.88   8/16  NOISY
+null  drupal-auth-c32 rps                         119.505      119.345    -0.13     [-1.53, +1.27]   1.53   8/16  PASS
+null  drupal-auth-c32 s_cs                         17.489       17.469    -0.10     [-1.48, +1.28]   1.48   8/16  PASS
+null  drupal-auth-c32 s_cycles               69311403.433 69310843.505    +0.00     [-1.37, +1.37]   1.37   8/16  PASS
+null  drupal-auth-c32 s_migrations                  3.224        3.008    -5.75   [-23.69, +12.18]  23.69   8/16  NOISY
+null  drupal-auth-c32 server_us                 24639.037    24638.336    +0.00     [-1.34, +1.35]   1.35   7/16  PASS
+ab    drupal-auth-c32 s_instructions         54757003.476 54741966.882    -0.03     [-0.06, +0.01]   0.04  11/16  NO CLAIM
+ab    drupal-auth-c32 db_us                         0.000        0.000      n/a                n/a    n/a   0/16  NO DATA
+ab    drupal-auth-c32 p50_ms                      271.614      270.101    -0.56     [-2.33, +1.22]   1.59  12/16  NO CLAIM
+ab    drupal-auth-c32 p99_ms                      401.139      396.530    -0.97     [-8.78, +6.85]   9.88  10/16  NOISY
+ab    drupal-auth-c32 rps                         117.855      118.656    +0.69     [-0.86, +2.24]   1.53  12/16  NO CLAIM
+ab    drupal-auth-c32 s_cs                         17.275       17.342    +0.40     [-0.87, +1.68]   1.48  10/16  NO CLAIM
+ab    drupal-auth-c32 s_cycles               70222110.765 69756125.496    -0.66     [-2.21, +0.89]   1.37  12/16  NO CLAIM
+ab    drupal-auth-c32 s_migrations                  3.745        3.516    -5.71   [-24.15, +12.73]  23.69  10/16  NOISY
+ab    drupal-auth-c32 server_us                 24971.968    24796.659    -0.70     [-2.26, +0.87]   1.35  12/16  NO CLAIM

@@ -1,0 +1,13 @@
+NO CLAIM drupal-front-c32: inside the noise, no claim (B is 0.5 percent more server CPU per request (us), null band 1.9, 9 of 16 cells agree)
+job v5-arm-d114-front  run v5-arm-d114-front-aarch64-2c-20261129T222246Z  A None ()  B None ()  governor unknown/unknown  
+phase cell           metric                       A mean       B mean   delta%             95% CI   band  agree  verdict
+null  drupal-front-c32 server_us                  5494.143     5545.741    +0.94     [+0.02, +1.87]   1.87  13/16  PASS
+null  drupal-front-c32 db_us                         0.000        0.000      n/a                n/a    n/a   0/16  NO DATA
+null  drupal-front-c32 p50_ms                      195.865      196.999    +0.58     [+0.03, +1.14]   1.14  11/16  PASS
+null  drupal-front-c32 p99_ms                      245.932      248.145    +0.90     [-0.27, +2.08]   2.08  11/16  PASS
+null  drupal-front-c32 rps                         181.839      180.168    -0.92     [-1.83, -0.00]   1.83  12/16  PASS
+ab    drupal-front-c32 server_us                  5503.955     5531.606    +0.50     [-0.63, +1.64]   1.87   9/16  NO CLAIM
+ab    drupal-front-c32 db_us                         0.000        0.000      n/a                n/a    n/a   0/16  NO DATA
+ab    drupal-front-c32 p50_ms                      196.237      197.005    +0.39     [-0.21, +0.99]   1.14   8/16  NO CLAIM
+ab    drupal-front-c32 p99_ms                      247.236      248.088    +0.35     [-1.27, +1.97]   2.08   9/16  NO CLAIM
+ab    drupal-front-c32 rps                         181.496      180.629    -0.48     [-1.59, +0.63]   1.83   9/16  NO CLAIM

@@ -1,0 +1,22 @@
+# The cached page is the cell the request-target and header parsing changes are on.
+# Same cell as v4-d120-front, so the 1.37.2 -> 1.37.3 row lines up with 1.37.1 -> 1.37.2.
+JOB=v5-d120-front
+ISSUE=https://github.com/freeunitorg/benchmarks-drupal
+PHASES="null ab"
+WORKLOAD=drupal-front
+RUNTIME_A=freeunit-1372
+RUNTIME_B=freeunit-1373
+SITE=12.0-beta2
+DB=sqlite
+CONNS=32
+WARM=3
+DUR=10
+REPS=4
+PERF=1
+SERVER_CPUS=9,10,11
+LOAD_CPUS=21,22,23
+DB_CPUS=18
+PRIMARY=s_instructions
+NULL_LIMIT_PCT=5
+EXPECT="1.37.3 carries no per-request cost change against 1.37.2"
+FALSIFY="a delta outside the null band"

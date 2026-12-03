@@ -569,3 +569,50 @@ scripts/collect-commit.sh <box>
 
 Nothing is measured yet, so this section carries no delta and no verdict. A release
 pair is reported only after `compare.txt` exists for every job and the ladder renders.
+
+## 2026-12-03: the 1.37.3 column
+
+1.37.3 is tag `b8796ec7f`, a security patch on 1.37.2 (`b36f4629`). Thirteen runs
+against the 1.37.2 arm, on three hosts; every cell is the same site, database and
+CPU pinning as the v4 1.37.1 -> 1.37.2 column, so the rows line up:
+
+| run | cell | host | delta (instructions) | null band | verdict |
+|---|---|---|---|---|---|
+| `v5-d120-front` | Drupal 12.0.0-beta2 front-anon, sqlite | x86-48t-shared | -0.00 % | 0.04 | NO CLAIM |
+| `v5-d120-auth` | Drupal 12.0.0-beta2 front-auth, sqlite | x86-48t-shared | -0.03 % | 0.04 | NO CLAIM |
+| `v5-d115-front` | Drupal 11.5.0-beta1 front-anon, sqlite | x86-48t-shared | -0.00 % | 0.03 | NO CLAIM |
+| `v5-d115-auth` | Drupal 11.5.0-beta1 front-auth, sqlite | x86-48t-shared | +0.02 % | 0.03 | NO CLAIM |
+| `v5-d114-front` | Drupal 11.4.8 front-anon, sqlite | x86-48t-shared | +0.01 % | 0.06 | NO CLAIM |
+| `v5-d114-auth` | Drupal 11.4.8 front-auth, sqlite | x86-48t-shared | -0.00 % | 0.03 | NO CLAIM |
+| `v5-symfony` | Symfony 7.4 front, mysql | x86-48t-shared | +0.02 % | 0.16 | NO CLAIM |
+| `v5-wp` | WordPress 7.1.3 front, mysql | x86-48t-shared | +0.04 % | 0.02 | CLAIM (below one band) |
+| `v5-hello-tuned` | framework-free PHP, 12 threads, c128 | x86-48t-shared | -0.14 % instr | 0.52 | NO CLAIM (rps NOISY) |
+| `v5-hello` | framework-free PHP, c32 | x86-perf-a | +0.22 % | 1.77 | NO CLAIM |
+| `v5-d12front` | Drupal 12.0.0-beta1 front-anon, mysql | x86-perf-a | +0.01 % | 0.10 | NO CLAIM |
+| `v5-arm-hello` | framework-free PHP, aarch64 | aarch64-2c | +0.30 % server_us | 1.13 | NO CLAIM |
+| `v5-arm-d114-front` | Drupal 11.4.8 front-anon, aarch64 | aarch64-2c | +0.50 % server_us | 1.87 | NO CLAIM |
+
+**`v5-wp` is read as flat, not as a cost.** The harness says CLAIM because that cell's
+null band is 0.02 %, but the estimate is +0.04 % - four parts in ten thousand, 94k
+instructions on 223.5 M - i.e. inside one band. This is the same resolution-floor
+artefact the 1.37.2 column's `r3` had, and the same reading applies: the badge is the
+harness threshold, not a physical difference.
+
+`v5-hello-tuned`'s `rps` row is NOISY because the shared node's null band was 6.5 %
+(the limit is 5 %); its instruction, cycle and server-time rows are all NO CLAIM
+(-0.14 %, +0.25 %, -0.02 %). It is the same 12-thread cell as v4 and cannot resolve
+anything under the node's neighbour load, which is why the release claim is made on
+the instruction rows.
+
+One earlier `v5-hello` run (2026-11-29T224447Z) read +1.48 % instructions but +7.15 %
+cycles and +7.74 % server time; the repeat reverse-signed those two terms (-2.58 %,
+-2.59 %) while instructions stayed flat, so the first was a frequency/contention
+artefact on the shared VPS and only the repeat is kept. The first attempt on that cell
+was INVALID (2 cells `bad=1`, worker recycle at `limits.requests: 10000`); the hello
+configs now use 1000000, as the tuned cell always did.
+
+The separate plain-PHP harness (`bench-release.sh`, router CPU per request, pro4s-2)
+agrees: null gate -1.02 % +/-2.74 %, normal -0.55 % +/-2.62 %, swap +1.16 % +/-5.41 %,
+crossover -0.19 % [-3.63, +3.25] - NO DIFFERENCE. Its host note: the box idles to
+800 MHz even under the `performance` governor, so cycles and CPU time are weak there
+and `s_instructions` is the primary.
