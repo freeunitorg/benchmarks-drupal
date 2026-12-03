@@ -1,0 +1,29 @@
+NO CLAIM drupal-front-c32: inside the noise, no claim (B is 0.0 percent more server instructions per request, null band 0.1, 10 of 16 cells agree)
+job v5-d12front  run v5-d12front-x86-perf-a-20261129T222437Z  A None ()  B None ()  governor performance/performance  
+phase cell           metric                       A mean       B mean   delta%             95% CI   band  agree  verdict
+null  drupal-front-c32 s_instructions          4353597.622  4352395.159    -0.03     [-0.10, +0.05]   0.10   9/16  PASS
+null  drupal-front-c32 db_cs                        10.627       10.616    -0.10     [-0.28, +0.09]   0.28  11/16  PASS
+null  drupal-front-c32 db_cycles               4946308.756  4946410.023    +0.00     [-0.09, +0.09]   0.09   8/16  PASS
+null  drupal-front-c32 db_instructions         2292629.293  2293512.562    +0.04     [-0.03, +0.10]   0.10  10/16  PASS
+null  drupal-front-c32 db_migrations                 0.000        0.000      n/a                n/a    n/a   0/16  NO DATA
+null  drupal-front-c32 db_us                      1555.783     1554.975    -0.05     [-0.20, +0.10]   0.20   9/16  PASS
+null  drupal-front-c32 p50_ms                       49.986       49.973    -0.03     [-0.20, +0.15]   0.20  10/16  PASS
+null  drupal-front-c32 p99_ms                      239.470      298.857   +38.70  [-44.91, +122.31] 122.31  10/16  NOISY
+null  drupal-front-c32 rps                         606.407      595.001    -1.81     [-7.94, +4.32]   7.94   8/16  NOISY
+null  drupal-front-c32 s_cs                         21.039       21.039    +0.00     [-0.88, +0.88]   0.88   9/16  PASS
+null  drupal-front-c32 s_cycles                9449425.810  9449035.926    -0.00     [-0.24, +0.23]   0.24   9/16  PASS
+null  drupal-front-c32 s_migrations                  1.179        1.212    +2.84     [-0.14, +5.82]   5.82  12/16  NOISY
+null  drupal-front-c32 server_us                  2959.449     2957.086    -0.08     [-0.41, +0.25]   0.41   9/16  PASS
+ab    drupal-front-c32 s_instructions          4351704.443  4352019.882    +0.01     [-0.09, +0.10]   0.10  10/16  NO CLAIM
+ab    drupal-front-c32 db_cs                        10.620       10.591    -0.27     [-0.45, -0.09]   0.28  11/16  NO CLAIM
+ab    drupal-front-c32 db_cycles               4944544.775  4943670.866    -0.02     [-0.11, +0.08]   0.09   9/16  NO CLAIM
+ab    drupal-front-c32 db_instructions         2293867.787  2293316.077    -0.02     [-0.11, +0.06]   0.10   9/16  NO CLAIM
+ab    drupal-front-c32 db_migrations                 0.000        0.000      n/a                n/a    n/a   0/16  NO DATA
+ab    drupal-front-c32 db_us                      1555.648     1553.341    -0.15     [-0.30, +0.00]   0.20  11/16  NO CLAIM
+ab    drupal-front-c32 p50_ms                       49.986       49.960    -0.05     [-0.24, +0.14]   0.20  10/16  NO CLAIM
+ab    drupal-front-c32 p99_ms                      359.282      181.487   -48.10   [-100.98, +4.78] 122.31  10/16  NOISY
+ab    drupal-front-c32 rps                         582.776      618.881    +6.24    [+0.12, +12.37]   7.94  12/16  NOISY
+ab    drupal-front-c32 s_cs                         20.978       20.993    +0.07     [-0.72, +0.87]   0.88   8/16  NO CLAIM
+ab    drupal-front-c32 s_cycles                9451886.072  9425925.150    -0.27     [-0.50, -0.05]   0.24  13/16  CLAIM
+ab    drupal-front-c32 s_migrations                  1.207        1.202    -0.43     [-3.96, +3.09]   5.82   6/16  NOISY
+ab    drupal-front-c32 server_us                  2960.459     2948.983    -0.39     [-0.70, -0.08]   0.41  11/16  NO CLAIM

@@ -1,0 +1,21 @@
+NOISY php-hello-c128: the null band 6.5 is over the limit 5.0, no claim; rerun on a quiet box (B is 0.1 percent more requests per second)
+job v5-hello-tuned  run v5-hello-tuned-x86-48t-shared-20261203T034830Z  A None ()  B None ()  governor schedutil/unknown  
+phase cell           metric                       A mean       B mean   delta%             95% CI   band  agree  verdict
+null  php-hello-c128 rps                       55243.691    57035.768    +3.35     [+0.21, +6.49]   6.49  11/16  NOISY
+null  php-hello-c128 db_us                         0.000        0.000      n/a                n/a    n/a   0/16  NO DATA
+null  php-hello-c128 p50_ms                        1.933        1.886    -2.29     [-6.02, +1.43]   6.02  12/16  NOISY
+null  php-hello-c128 p99_ms                        7.639        7.265    -4.80     [-8.29, -1.31]   8.29  12/16  NOISY
+null  php-hello-c128 s_cs                          0.731        0.716    -1.95     [-5.28, +1.38]   5.28  12/16  NOISY
+null  php-hello-c128 s_cycles                 382790.524   381789.049    -0.26     [-0.81, +0.29]   0.81  10/16  PASS
+null  php-hello-c128 s_instructions           152629.193   152749.406    +0.08     [-0.36, +0.52]   0.52   9/16  PASS
+null  php-hello-c128 s_migrations                  0.104        0.099    -5.36    [-10.47, -0.24]  10.47  12/16  NOISY
+null  php-hello-c128 server_us                   123.258      122.804    -0.37     [-1.04, +0.31]   1.04  10/16  PASS
+ab    php-hello-c128 rps                       56220.315    56250.904    +0.13     [-3.30, +3.56]   6.49   9/16  NOISY
+ab    php-hello-c128 db_us                         0.000        0.000      n/a                n/a    n/a   0/16  NO DATA
+ab    php-hello-c128 p50_ms                        1.895        1.905    +0.55     [-3.33, +4.42]   6.02   8/16  NOISY
+ab    php-hello-c128 p99_ms                        7.566        7.444    -1.43     [-5.60, +2.74]   8.29   9/16  NOISY
+ab    php-hello-c128 s_cs                          0.734        0.727    -0.74     [-5.21, +3.73]   5.28   8/16  NOISY
+ab    php-hello-c128 s_cycles                 381511.704   382455.787    +0.25     [-0.29, +0.80]   0.81   9/16  NO CLAIM
+ab    php-hello-c128 s_instructions           152785.542   152565.119    -0.14     [-0.63, +0.34]   0.52   9/16  NO CLAIM
+ab    php-hello-c128 s_migrations                  0.104        0.100    -3.03     [-9.30, +3.23]  10.47  10/16  NOISY
+ab    php-hello-c128 server_us                   123.210      123.175    -0.02     [-0.77, +0.73]   1.04   9/16  NO CLAIM

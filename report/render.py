@@ -97,6 +97,22 @@ def site_title(name):
     return SITE_TITLE.get(name, name or "?")
 
 
+def site_key(m):
+    """The site key used for labels and for grouping the ladder.
+
+    The WordPress site build writes its URL into site-meta.txt under the same
+    `site=` key the run itself uses; that block is appended to meta.txt and wins,
+    so a published WordPress run carries site=http://127.0.0.1:8081 instead of
+    site=wp. The workload names the application unambiguously, so use it rather
+    than showing a URL as a site name. This corrects the older rows too: the
+    renderer reads the same summaries, and only the label changes.
+    """
+    site = str((m or {}).get("site") or "")
+    if site.startswith("http://") or site.startswith("https://"):
+        return "wp" if str((m or {}).get("workload") or "").startswith("wp") else site
+    return site
+
+
 def fmt(value):
     """A compact number for the summary: 4823512.8 -> 4,823,513."""
     try:
@@ -135,7 +151,7 @@ def badge(d):
 def run_label(d):
     m = d.get("meta", {})
     wl = WORKLOAD_TITLE.get(m.get("workload"), m.get("workload", "?"))
-    return (f'{site_title(m.get("site"))} · {wl} · '
+    return (f'{site_title(site_key(m))} · {wl} · '
             f'{runtime_title(m.get("runtime_a"))} vs {runtime_title(m.get("runtime_b"))}')
 
 
@@ -383,7 +399,7 @@ def run_index(summaries):
         out.append(
             f'<tr><td><a href="#{esc(rid)}"><code>{esc(rid[:48])}</code></a></td>'
             f'<td>{esc(date[:16])}</td>'
-            f'<td>{esc(site_title(m.get("site")))}</td>'
+            f'<td>{esc(site_title(site_key(m)))}</td>'
             f'<td>{esc(WORKLOAD_TITLE.get(m.get("workload"), m.get("workload", "?")))}</td>'
             f'<td>{esc(runtime_title(m.get("runtime_a")))} vs {esc(runtime_title(m.get("runtime_b")))}</td>'
             f'<td>{badge(d)}</td></tr>')
@@ -402,7 +418,7 @@ def run_details(d):
     h.append(f'<summary>{badge(d)}<span class="run-title">{esc(title)} — '
              f'{esc(runtime_title(m.get("runtime_a")))} vs '
              f'{esc(runtime_title(m.get("runtime_b")))}</span>'
-             f'<span class="meta">{esc(site_title(m.get("site")))} · {esc(rid)}</span></summary>')
+             f'<span class="meta">{esc(site_title(site_key(m)))} · {esc(rid)}</span></summary>')
     h.append(f'<p class="meta">server CPUs {esc(m.get("server_cpus"))} · '
              f'DB CPUs {esc(m.get("db_cpus"))} · governor {esc(m.get("governor"))} · '
              f'kernel {esc(m.get("kernel"))} · {esc(m.get("reps"))} blocks × 8 · '
@@ -579,7 +595,7 @@ def family_of(d):
     host = str(m.get("host") or "")
     if host and host not in PINNED_HOSTS:
         return "arm64"
-    site = str(m.get("site") or "")
+    site = site_key(m)
     workload = str(m.get("workload") or "")
     if site.startswith("wp") or workload.startswith("wp-"):
         return "wordpress"
@@ -703,7 +719,7 @@ def release_ladder_section(summaries):
         if not row:
             continue
         metrics.add(prim)
-        key = (str(m.get("site")), str(m.get("workload")), _is_tuned(a))
+        key = (site_key(m), str(m.get("workload")), _is_tuned(a))
         rows.setdefault(key, {}).setdefault((ra, rb), []).append((row, m))
 
     if not rows:
@@ -749,7 +765,7 @@ def baseline_section(summaries):
         prim, row = _primary_row(d)
         if not row:
             continue
-        key = (str(m.get("site")), str(m.get("workload")))
+        key = (site_key(m), str(m.get("workload")))
         rows.setdefault(key, {})[b] = (rel, row, m)
     if not rows:
         return ""

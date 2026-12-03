@@ -1,0 +1,29 @@
+NO CLAIM symfony-front-c32: inside the noise, no claim (B is 0.0 percent more server instructions per request, null band 0.2, 7 of 16 cells agree)
+job v5-symfony  run v5-symfony-x86-48t-shared-20261203T060350Z  A None ()  B None ()  governor schedutil/unknown  
+phase cell           metric                       A mean       B mean   delta%             95% CI   band  agree  verdict
+null  symfony-front-c32 s_instructions          4915454.666  4917968.745    +0.05     [-0.05, +0.16]   0.16   9/16  PASS
+null  symfony-front-c32 db_cs                         6.312        6.305    -0.11     [-0.30, +0.07]   0.30  11/16  PASS
+null  symfony-front-c32 db_cycles               1549796.261  1547072.080    -0.17     [-1.69, +1.34]   1.69   9/16  PASS
+null  symfony-front-c32 db_instructions          791987.487   791454.318    -0.07     [-0.32, +0.19]   0.32   8/16  PASS
+null  symfony-front-c32 db_migrations                 0.000        0.000      n/a                n/a    n/a   0/16  NO DATA
+null  symfony-front-c32 db_us                       447.159      446.220    -0.21     [-1.71, +1.30]   1.71   8/16  PASS
+null  symfony-front-c32 p50_ms                       36.077       36.053    -0.06     [-1.05, +0.92]   1.05   6/16  PASS
+null  symfony-front-c32 p99_ms                       65.472       66.358    +1.50    [-8.85, +11.85]  11.85   7/16  NOISY
+null  symfony-front-c32 rps                         860.844      861.624    +0.10     [-1.30, +1.49]   1.49   7/16  PASS
+null  symfony-front-c32 s_cs                         15.967       16.090    +0.78     [-1.28, +2.83]   2.83   9/16  PASS
+null  symfony-front-c32 s_cycles                8987536.384  8972985.599    -0.16     [-1.26, +0.95]   1.26   8/16  PASS
+null  symfony-front-c32 s_migrations                  1.270        1.290    +1.75     [-6.13, +9.63]   9.63  10/16  NOISY
+null  symfony-front-c32 server_us                  3033.809     3028.109    -0.18     [-1.30, +0.93]   1.30   9/16  PASS
+ab    symfony-front-c32 s_instructions          4912897.447  4913965.514    +0.02     [-0.06, +0.10]   0.16   7/16  NO CLAIM
+ab    symfony-front-c32 db_cs                         6.310        6.313    +0.06     [-0.15, +0.26]   0.30  10/16  NO CLAIM
+ab    symfony-front-c32 db_cycles               1566202.468  1542171.427    -1.52     [-3.68, +0.63]   1.69   8/16  NO CLAIM
+ab    symfony-front-c32 db_instructions          789799.595   789159.574    -0.08     [-0.41, +0.25]   0.32   8/16  NO CLAIM
+ab    symfony-front-c32 db_migrations                 0.000        0.000      n/a                n/a    n/a   0/16  NO DATA
+ab    symfony-front-c32 db_us                       454.251      446.950    -1.59     [-3.80, +0.62]   1.71   9/16  NO CLAIM
+ab    symfony-front-c32 p50_ms                       35.832       35.708    -0.34     [-1.27, +0.60]   1.05   7/16  NO CLAIM
+ab    symfony-front-c32 p99_ms                       67.096       62.691    -5.99    [-14.92, +2.93]  11.85   7/16  NOISY
+ab    symfony-front-c32 rps                         866.500      872.061    +0.66     [-0.61, +1.93]   1.49   8/16  NO CLAIM
+ab    symfony-front-c32 s_cs                         15.783       15.864    +0.55     [-1.10, +2.20]   2.83   9/16  NO CLAIM
+ab    symfony-front-c32 s_cycles                8929088.109  8899652.466    -0.32     [-1.23, +0.59]   1.26   8/16  NO CLAIM
+ab    symfony-front-c32 s_migrations                  1.199        1.226    +2.48    [-5.12, +10.09]   9.63  11/16  NOISY
+ab    symfony-front-c32 server_us                  3012.211     3000.639    -0.37     [-1.27, +0.52]   1.30   9/16  NO CLAIM
