@@ -1,0 +1,29 @@
+job=v5-hello
+run_id=v5-hello-x86-perf-a-20261129T230428Z
+host=x86-perf-a
+date=2026-11-29T23:20:41Z
+workload=php-hello
+runtime_a=freeunit-1372
+runtime_b=freeunit-1373
+site=hello
+db=mysql
+phases=null ab conns=32 dur=10 warm=2 reps=4 rate=
+server_cpus=0,1 load_cpus=2,3 db_cpus=4
+governor=performance
+epp=performance
+kernel=6.8.0-151-generic
+oha=oha 1.16.0
+perf_image=8dca44ef7d79
+freeunit_image=e55a108680ca
+freeunit_master_sha=c5d71253c36ba03f67620bd2cc08683f7fc70eff
+freeunit_master_image=aef1be8f4b56
+freeunit_master_old_sha=8492d5ee43a99a8f1504598ed44d046b61d85131
+freeunit_master_old_image=
+freeunit_master_mid_sha=dc30c8a7e76fe86f8063ce7eafcefc285137629a
+freeunit_master_mid_image=
+fpm_image=2c9ebfdbeab8
+apache_image=
+mariadb_image=d769e3796082
+issue=https://github.com/freeunitorg/benchmarks-drupal
+expect=1.37.3 carries no per-request cost change against 1.37.2
+falsify=a delta outside the null band

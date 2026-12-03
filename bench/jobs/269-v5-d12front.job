@@ -1,0 +1,21 @@
+# Drupal 12 cached page on pro4s-2 (x86-perf-a), the same cell as v2-d12front.
+JOB=v5-d12front
+ISSUE=https://github.com/freeunitorg/benchmarks-drupal
+PHASES="null ab"
+WORKLOAD=drupal-front
+RUNTIME_A=freeunit-1372
+RUNTIME_B=freeunit-1373
+SITE=12.0
+DB=mysql
+CONNS=32
+WARM=2
+DUR=10
+REPS=4
+PERF=1
+SERVER_CPUS=0,1
+LOAD_CPUS=2,3
+DB_CPUS=4
+PRIMARY=s_instructions
+NULL_LIMIT_PCT=5
+EXPECT="1.37.3 carries no per-request cost change against 1.37.2"
+FALSIFY="a delta outside the null band"

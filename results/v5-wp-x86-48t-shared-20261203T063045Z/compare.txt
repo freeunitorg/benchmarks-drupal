@@ -1,0 +1,29 @@
+CLAIM wp-front-c32: B is 0.0 percent more server instructions per request, outside the null band of 0.0, 14 of 16 cells agree
+job v5-wp  run v5-wp-x86-48t-shared-20261203T063045Z  A None ()  B None ()  governor schedutil/unknown  
+phase cell           metric                       A mean       B mean   delta%             95% CI   band  agree  verdict
+null  wp-front-c32   s_instructions         223530331.998 223529275.159    -0.00     [-0.02, +0.02]   0.02   9/16  PASS
+null  wp-front-c32   db_cs                        32.936       33.015    +0.24     [-0.09, +0.57]   0.57  10/16  PASS
+null  wp-front-c32   db_cycles              13489347.290 13713165.289    +1.68     [-2.00, +5.37]   5.37   8/16  NOISY
+null  wp-front-c32   db_instructions         7436200.904  7442566.187    +0.09     [-0.22, +0.40]   0.40  10/16  PASS
+null  wp-front-c32   db_migrations                 0.000        0.000      n/a                n/a    n/a   0/16  NO DATA
+null  wp-front-c32   db_us                      6320.381     6368.760    +0.78     [-1.02, +2.59]   2.59  11/16  PASS
+null  wp-front-c32   p50_ms                      918.146      917.098    -0.12     [-1.01, +0.78]   1.01   7/16  PASS
+null  wp-front-c32   p99_ms                     1220.795     1234.480    +1.13     [-2.46, +4.71]   4.71  10/16  PASS
+null  wp-front-c32   rps                          34.386       34.414    +0.08     [-0.99, +1.14]   1.14  11/16  PASS
+null  wp-front-c32   s_cs                         79.528       79.255    -0.34     [-1.03, +0.35]   1.03   9/16  PASS
+null  wp-front-c32   s_cycles               239824320.283 239729141.563    -0.04     [-0.99, +0.91]   0.99   9/16  PASS
+null  wp-front-c32   s_migrations                 10.226        9.961    -2.38   [-26.09, +21.33]  26.09   8/16  NOISY
+null  wp-front-c32   server_us                 84529.827    84499.670    -0.04     [-1.00, +0.93]   1.00   9/16  PASS
+ab    wp-front-c32   s_instructions         223527203.764 223621551.949    +0.04     [+0.01, +0.08]   0.02  14/16  CLAIM
+ab    wp-front-c32   db_cs                        33.028       33.116    +0.27     [-0.25, +0.78]   0.57  10/16  NO CLAIM
+ab    wp-front-c32   db_cycles              13894150.937 13964693.571    +0.58     [-2.96, +4.13]   5.37   9/16  NOISY
+ab    wp-front-c32   db_instructions         7444867.825  7472796.929    +0.38     [-0.02, +0.77]   0.40  11/16  NO CLAIM
+ab    wp-front-c32   db_migrations                 0.000        0.000      n/a                n/a    n/a   0/16  NO DATA
+ab    wp-front-c32   db_us                      6259.809     6276.559    +0.31     [-2.37, +2.99]   2.59   8/16  NO CLAIM
+ab    wp-front-c32   p50_ms                      926.061      923.700    -0.25     [-1.72, +1.21]   1.01  11/16  NO CLAIM
+ab    wp-front-c32   p99_ms                     1213.556     1224.319    +0.88     [-3.04, +4.80]   4.71  10/16  NO CLAIM
+ab    wp-front-c32   rps                          34.453       34.398    -0.16     [-1.80, +1.49]   1.14   9/16  NO CLAIM
+ab    wp-front-c32   s_cs                         78.903       79.333    +0.56     [-0.80, +1.92]   1.03   9/16  NO CLAIM
+ab    wp-front-c32   s_cycles               239738035.784 239878239.151    +0.06     [-1.49, +1.62]   0.99   9/16  NO CLAIM
+ab    wp-front-c32   s_migrations                  9.010       10.404   +23.51    [-4.07, +51.10]  26.09  10/16  NOISY
+ab    wp-front-c32   server_us                 84493.155    84561.069    +0.08     [-1.47, +1.63]   1.00   9/16  NO CLAIM

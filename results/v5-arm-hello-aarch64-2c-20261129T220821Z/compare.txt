@@ -1,0 +1,13 @@
+NO CLAIM php-hello-c32: inside the noise, no claim (B is 0.3 percent more server CPU per request (us), null band 1.1, 9 of 16 cells agree)
+job v5-arm-hello  run v5-arm-hello-aarch64-2c-20261129T220821Z  A None ()  B None ()  governor unknown/unknown  
+phase cell           metric                       A mean       B mean   delta%             95% CI   band  agree  verdict
+null  php-hello-c32  server_us                   149.559      149.431    -0.09     [-1.13, +0.96]   1.13   9/16  PASS
+null  php-hello-c32  db_us                         0.000        0.000      n/a                n/a    n/a   0/16  NO DATA
+null  php-hello-c32  p50_ms                        4.953        4.942    -0.23     [-1.36, +0.91]   1.36   9/16  PASS
+null  php-hello-c32  p99_ms                        5.806        5.863    +0.99     [-1.07, +3.04]   3.04   9/16  PASS
+null  php-hello-c32  rps                        6537.363     6545.243    +0.12     [-1.08, +1.33]   1.33   9/16  PASS
+ab    php-hello-c32  server_us                   149.182      149.624    +0.30     [-0.83, +1.42]   1.13   9/16  NO CLAIM
+ab    php-hello-c32  db_us                         0.000        0.000      n/a                n/a    n/a   0/16  NO DATA
+ab    php-hello-c32  p50_ms                        4.932        4.960    +0.56     [-0.56, +1.68]   1.36   9/16  NO CLAIM
+ab    php-hello-c32  p99_ms                        5.829        5.853    +0.41     [-1.75, +2.56]   3.04   7/16  NO CLAIM
+ab    php-hello-c32  rps                        6560.401     6528.626    -0.48     [-1.66, +0.70]   1.33   9/16  NO CLAIM
