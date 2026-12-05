@@ -1,0 +1,24 @@
+# The Drupal 12 runtime comparison at balanced 12-thread pinning, the p0 cell, with
+# 1.37.3 as the release arm instead of 1.37.0. A is the release, B the baseline, so a
+# positive delta means the baseline costs more. Same site, database and CPU sets as
+# p0-03: the row replaces the 1.37.0 one in "A release against the other servers".
+JOB=v6-d120-auth-vs-apache
+ISSUE=https://github.com/freeunitorg/benchmarks-drupal
+PHASES="null ab"
+WORKLOAD=drupal-auth
+RUNTIME_A=freeunit-1373-tuned
+RUNTIME_B=apache-p12
+SITE=12.0-beta2
+DB=sqlite
+CONNS=32
+WARM=3
+DUR=10
+REPS=4
+PERF=1
+SERVER_CPUS=18,19,20,42,43,44,21,22,23,45,46,47
+LOAD_CPUS=12,13,14,15,16,17,36,37,38,39,40,41
+DB_CPUS=9
+PRIMARY=s_instructions
+NULL_LIMIT_PCT=5
+EXPECT="the runtime cost of the same page at balanced 12-thread pinning"
+FALSIFY="a delta inside the null band"

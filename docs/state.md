@@ -616,3 +616,32 @@ agrees: null gate -1.02 % +/-2.74 %, normal -0.55 % +/-2.62 %, swap +1.16 % +/-5
 crossover -0.19 % [-3.63, +3.25] - NO DIFFERENCE. Its host note: the box idles to
 800 MHz even under the `performance` governor, so cycles and CPU time are weak there
 and `s_instructions` is the primary.
+
+## 2026-12-05: Drupal 12 against the other servers, with 1.37.3
+
+The `1.37.2 -> 1.37.3` ladder was complete after the December column, but the
+"A release against the other servers" table still showed **1.37.0** for Drupal 12:
+every baseline job in the repository used the 1.37.0 arm as `RUNTIME_A`. Four runs
+close that, on the same p0 cell (balanced 12-thread pinning, Drupal 12.0.0-beta2,
+sqlite, x86-48t-shared), with `freeunit-1373-tuned` as A and the baseline as B -
+so a positive delta means the baseline costs more:
+
+| run | cell | baseline | delta | null band | agree | verdict |
+|---|---|---|---|---|---|---|
+| `v6-d120-front-vs-fpm` | front-anon | nginx + PHP-FPM (12 children) | +2.27 % | 0.06 | 16/16 | CLAIM |
+| `v6-d120-front-vs-apache` | front-anon | Apache + mod_php (12 children) | +18.02 % | 0.05 | 16/16 | CLAIM |
+| `v6-d120-auth-vs-fpm` | front-auth | nginx + PHP-FPM (12 children) | +0.16 % | 0.17 | 15/16 | NO CLAIM (tie) |
+| `v6-d120-auth-vs-apache` | front-auth | Apache + mod_php (12 children) | +5.93 % | 0.07 | 16/16 | CLAIM |
+
+Read: 1.37.3 needs 2.3 % fewer instructions than nginx+FPM on the cached Drupal 12 page
+and 18 % fewer than Apache; on the authenticated render it is level with FPM and 5.9 %
+cheaper than Apache. These are the same relationships the 1.37.0 and 1.37.1 columns
+measured (+2.07 %/+2.29 % vs FPM, +18.05 % vs Apache for 1.37.1), so the release did
+not move the runtime ranking.
+
+The row's `release` column now reads `1.37.0, 1.37.3` because its non-p12 columns
+(nginx+FPM and Apache at 20 children on x86-perf-b) are still the 1.37.0 measurements;
+the p12 columns are the 1.37.3 ones. The Drupal **12.0.0-beta1** row is unchanged and
+still 1.37.0: it is the historical beta baseline (a security release superseded it),
+and its columns were taken with several backends on x86-perf-a, so filling it for
+1.37.3 is a separate matrix, not a like-for-like swap.
