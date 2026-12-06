@@ -281,6 +281,12 @@ def summary_section(summaries):
             continue
         db = meta.get("db", "mysql")
         host = meta.get("host", "unrecorded")
+        # Absolute values are only comparable inside one measurement window. The
+        # shared 48-thread node read 91 829 rps for 1.37.2 on 2026-11-12 and 56 220
+        # on 2026-12-03 with the same binary and job; averaging the two produced
+        # 74 025 in the table and made the release ladder look like a 1.65x
+        # regression. Key the table by day so a row never mixes windows.
+        day = str(meta.get("date") or "unrecorded")[:10]
         for r in d.get("results", []):
             if r.get("phase") != "ab" or r.get("metric") != primary:
                 continue
@@ -289,7 +295,7 @@ def summary_section(summaries):
                              (meta.get("runtime_b"), r.get("b_mean"))):
                 if rt is None or mean is None:
                     continue
-                groups.setdefault((workload, db, host, primary, cell), {}).setdefault(rt, []).append(float(mean))
+                groups.setdefault((workload, db, host, primary, cell, day), {}).setdefault(rt, []).append(float(mean))
 
     if not groups:
         return ""
@@ -299,10 +305,11 @@ def summary_section(summaries):
            + esc(", ".join(p.replace("_", " ") for p in primaries)) + ' (lower is better), '
            'measured c32 on one host in one window. The ratio is against the best runtime in that '
            'row. Each comparison has its null band printed in the run sections below; a ratio '
-           'smaller than the band is not a difference. Caveat: this table pools absolute means from '
-           'runs taken hours apart' + _cond_text(summaries) + ', so use it for the order, not for a '
-           'percentage; the per-run tables are the controlled measurement.</p>']
-    for (workload, db, host, primary, cell), runtimes in sorted(groups.items()):
+           'smaller than the band is not a difference. Every table is **one host and one day**: '
+           'absolute values from different windows are not pooled, because the shared hosts move '
+           'by tens of percent between them' + _cond_text(summaries) + '. Use a table for the order '
+           'inside its window; the per-run tables are the controlled measurement.</p>']
+    for (workload, db, host, primary, cell, day), runtimes in sorted(groups.items()):
         means = {rt: sum(v) / len(v) for rt, v in runtimes.items()}
         best = min(means.values()) if primary in LOWER_IS_BETTER else max(means.values())
         order = sorted(means, key=means.get)
@@ -310,7 +317,7 @@ def summary_section(summaries):
             order = list(reversed(order))
         out.append(f'<h3>{esc(WORKLOAD_TITLE.get(workload, workload))} '
                    f'<span class="meta">({esc(cell)}, {esc(db)}, {esc(host)}, '
-                   f'{esc(primary.replace("_", " "))})</span></h3>')
+                   f'{esc(primary.replace("_", " "))}, {esc(day)})</span></h3>')
         out.append('<table><thead><tr><th>runtime</th><th>' + esc(primary.replace("_", " "))
                    + '</th><th>relative</th></tr></thead><tbody>')
         for rt in order:
