@@ -645,3 +645,83 @@ the p12 columns are the 1.37.3 ones. The Drupal **12.0.0-beta1** row is unchange
 still 1.37.0: it is the historical beta baseline (a security release superseded it),
 and its columns were taken with several backends on x86-perf-a, so filling it for
 1.37.3 is a separate matrix, not a like-for-like swap.
+
+## 2026-12-06: Drupal 12.0.0-rc1
+
+Drupal 12.0.0-rc1 (`drupal/recommended-project:12.0.0-rc1`) replaces beta2 as the
+current Drupal 12. It gets its own site key, `12.0-rc1`, so its rows never merge with
+beta2's - the delta between the two versions would be a Drupal change, not a FreeUnit
+one. Three runs on the p0 cell (balanced 12-thread pinning, sqlite, x86-48t-shared):
+
+| run | cell | pair | delta | null band | agree | verdict |
+|---|---|---|---|---|---|---|
+| `v7-d120rc1-1372-vs-1373` | front-anon | 1.37.2 -> 1.37.3 | -0.01 % | 0.04 | 10/16 | NO CLAIM |
+| `v7-d120rc1-front-vs-fpm` | front-anon | 1.37.3 vs nginx + PHP-FPM (12 children) | +2.29 % | 0.08 | 16/16 | CLAIM |
+| `v7-d120rc1-front-vs-apache` | front-anon | 1.37.3 vs Apache + mod_php (12 children) | +18.20 % | 0.06 | 16/16 | CLAIM |
+
+So the release pair is still level on rc1, and the runtime ranking is unchanged from
+beta2 (+2.27 % vs FPM, +18.02 % vs Apache) and from the 1.37.0/1.37.1 columns: FPM
+costs ~2.3 % more per request than 1.37.3 on this page and Apache ~18 %.
+
+**The authenticated cell was not measured.** The rc1 site build reports
+"the login link set no cookie" - the one-time-link flow the kit still uses for 12.x
+does not set a session on rc1, and this kit's `drupal-auth` preflight only warns when
+the dynamic-cache header is missing, so running it would publish an anonymous request
+under an auth label. A form-login cookie like the one in the 2026-11-20 gist's
+kit-changes.patch is the fix; until then rc1 has no front-auth row.
+
+### 2026-12-06: what actually changed in rc1, measured with the runtime held constant
+
+The two runs above hold the *runtime* constant and change the *Drupal version*, but they
+are separate jobs, so their absolute means are not a paired comparison. Job
+`277-v7-d120-beta2-vs-rc1` does the paired version: the kit's two-side mode with the same
+`freeunit-1373` on both arms, `SITE=12.0-beta2` and `SITE_B=12.0-rc1`, each with its own
+sqlite database, on the same 3-thread cell.
+
+| metric | 12.0.0-beta2 | 12.0.0-rc1 | delta | 95 % CI | null band | agree | verdict |
+|---|---|---|---|---|---|---|---|
+| s_instructions | 18 490 347 | 18 411 518 | **-0.43 %** | [-0.45, -0.40] | 0.42 | 16/16 | CLAIM (at the floor) |
+| s_cycles | 19 788 987 | 19 783 305 | -0.01 % | [-1.01, +0.98] | 1.95 | 9/16 | NO CLAIM |
+| server_us | 7 045.4 | 7 042.4 | -0.03 % | [-1.06, +1.00] | 1.88 | 10/16 | NO CLAIM |
+| rps | 417.1 | 416.9 | -0.03 % | [-1.08, +1.02] | 1.97 | 6/16 | NO CLAIM |
+| p50_ms | 76.69 | 76.92 | +0.31 % | [-0.90, +1.53] | 2.74 | 9/16 | NO CLAIM |
+
+So rc1 retires about **0.4 % fewer instructions per cached request** and shows **no
+measurable change in cycles, CPU time or throughput**. Read it as a small bootstrap-level
+reduction: the cached page's theme (Olivero) is byte-for-byte unchanged and the response
+body moves from 36 705 to 36 700 bytes, so there is nothing in the render path to gain
+from; the instruction count is the only metric with the resolution to see the difference,
+and it sits right at this cell's 0.42 null band.
+
+**What changed between the two versions** (diff of the installed `web/core` trees, not the
+release notes):
+
+| area | churn | note |
+|---|---|---|
+| `core/.phpstan-baseline.php` | +41 411 / -10 466 | static-analysis baseline regenerated; **not runtime code** and the bulk of the raw diff |
+| `core/lib/Drupal` | +2 747 / -7 090 | dead code, deprecated bridges and docblock removal (net -4.3k lines) |
+| `core/modules/views` | +431 / -1 117 | the same cleanup inside Views |
+| `core/modules/system` | +291 / -814 | same |
+| `core/yarn.lock`, `core/assets/vendor` | +2 440 / -2 002 | CKEditor 5 vendor bump (76 files) |
+| `core/modules/sdc` | removed | Single Directory Components is out of core |
+| `core/misc/fonts`, `navigation`, `default_admin` | +178 new font files | fonts moved out of the navigation module; the `top-bar` template was renamed |
+| `themes/olivero` | unchanged | the demo_umami front-page theme is untouched |
+
+Dependency changes in `composer.lock` (67 packages on both sides): `drupal/core*`
+beta2 -> rc1, **Symfony 8.1.x -> 8.2.0-RC1** (console, http-kernel, http-foundation,
+event-dispatcher, dependency-injection, ...), **Guzzle 8.2.0 -> 8.6.0**,
+**Twig 3.30.0 -> 3.31.1**, `composer/semver` 3.4.4 -> 3.6.0, `masterminds/html5`
+2.11 -> 2.12. Excluding the PHPStan baseline, `yarn.lock`, vendor bundles and the moved
+fonts, the code diff is **1 120 files, +7 218 / -17 565** - a net removal of ~10k lines.
+
+**What this means for the benchmark.** The `12.0.0-beta2 -> 12.0.0-rc1` delta is a Drupal
+change and is recorded on its own site key, never mixed with a FreeUnit delta. The
+runtime ranking is unaffected: 1.37.3 vs nginx+FPM and vs Apache on rc1 (+2.29 % /
++18.20 %) matches beta2 (+2.27 % / +18.02 %).
+
+**When 12.0.0 final lands.** `site-build.sh` already has the pattern; the final tag needs
+one line (`12.0.0) DRUPAL_TAG=drupal/recommended-project:12.0.0`), the site build, and
+the same three jobs (release pair, vs FPM, vs Apache), about an hour on the shared node.
+The 1.37.x runtime numbers do not need re-taking for it - the runtime is unchanged - but
+the release-pair row must be measured again on the final site, because the `12.0-rc1` row
+is what the index will otherwise keep showing.
