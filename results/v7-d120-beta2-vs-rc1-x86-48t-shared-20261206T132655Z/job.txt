@@ -1,0 +1,26 @@
+# Drupal 12.0.0-beta2 against 12.0.0-rc1 with the SAME runtime on both sides, so the
+# delta is the Drupal change and nothing else. The kit's two-side mode gives each side
+# its own site directory and database; A is beta2, B is rc1, and a negative delta means
+# rc1 costs fewer instructions per request. Same 3-thread cell as v5-d120-front.
+JOB=v7-d120-beta2-vs-rc1
+ISSUE=https://github.com/freeunitorg/benchmarks-drupal
+PHASES="null ab"
+WORKLOAD=drupal-front
+RUNTIME_A=freeunit-1373
+RUNTIME_B=freeunit-1373
+SITE=12.0-beta2
+SITE_B=12.0-rc1
+DB=sqlite
+DB_B=sqlite
+CONNS=32
+WARM=3
+DUR=10
+REPS=4
+PERF=1
+SERVER_CPUS=9,10,11
+LOAD_CPUS=21,22,23
+DB_CPUS=18
+PRIMARY=s_instructions
+NULL_LIMIT_PCT=5
+EXPECT="the Drupal change between beta2 and rc1, with the runtime held constant"
+FALSIFY="a delta inside the null band"

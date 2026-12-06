@@ -47,6 +47,7 @@ SITE_TITLE = {
     # A security release: beta1 has the vulnerabilities this fixes (SA-CORE-2026-014,
     # -015, -016), so its rows are the historical baseline, not a recommendation.
     "12.0-beta2": "Drupal 12.0.0-beta2 (security release), demo_umami profile",
+    "12.0-rc1": "Drupal 12.0.0-rc1, demo_umami profile",
     "symfony": "Symfony 7.4",
     "hello": "Framework-free PHP",
     "wp": "WordPress",
@@ -148,10 +149,25 @@ def badge(d):
     return f'<span class="badge {cls}">{esc(label)}</span>'
 
 
+def site_label(m):
+    """The site a run measured, or both sites when the job compared two of them.
+
+    A job may set SITE_B to measure the same runtime on two different installations
+    (the 12.0-beta2 vs 12.0-rc1 paired run does). Printing only SITE would label that
+    run as one site and describe the pair as "FreeUnit vs FreeUnit".
+    """
+    a = site_title(site_key(m))
+    mb = (m or {}).get("site_b")
+    if not mb or str(mb) == str((m or {}).get("site")):
+        return a
+    b = site_title(site_key({"site": mb, "workload": (m or {}).get("workload")}))
+    return f"{a} vs {b}"
+
+
 def run_label(d):
     m = d.get("meta", {})
     wl = WORKLOAD_TITLE.get(m.get("workload"), m.get("workload", "?"))
-    return (f'{site_title(site_key(m))} · {wl} · '
+    return (f'{site_label(m)} · {wl} · '
             f'{runtime_title(m.get("runtime_a"))} vs {runtime_title(m.get("runtime_b"))}')
 
 
@@ -399,7 +415,7 @@ def run_index(summaries):
         out.append(
             f'<tr><td><a href="#{esc(rid)}"><code>{esc(rid[:48])}</code></a></td>'
             f'<td>{esc(date[:16])}</td>'
-            f'<td>{esc(site_title(site_key(m)))}</td>'
+            f'<td>{esc(site_label(m))}</td>'
             f'<td>{esc(WORKLOAD_TITLE.get(m.get("workload"), m.get("workload", "?")))}</td>'
             f'<td>{esc(runtime_title(m.get("runtime_a")))} vs {esc(runtime_title(m.get("runtime_b")))}</td>'
             f'<td>{badge(d)}</td></tr>')
@@ -418,7 +434,7 @@ def run_details(d):
     h.append(f'<summary>{badge(d)}<span class="run-title">{esc(title)} — '
              f'{esc(runtime_title(m.get("runtime_a")))} vs '
              f'{esc(runtime_title(m.get("runtime_b")))}</span>'
-             f'<span class="meta">{esc(site_title(site_key(m)))} · {esc(rid)}</span></summary>')
+             f'<span class="meta">{esc(site_label(m))} · {esc(rid)}</span></summary>')
     h.append(f'<p class="meta">server CPUs {esc(m.get("server_cpus"))} · '
              f'DB CPUs {esc(m.get("db_cpus"))} · governor {esc(m.get("governor"))} · '
              f'kernel {esc(m.get("kernel"))} · {esc(m.get("reps"))} blocks × 8 · '

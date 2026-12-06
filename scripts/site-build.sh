@@ -9,6 +9,8 @@
 #   11.5           Drupal 11.5.x-dev, demo_umami
 #   11.5-standard  Drupal 11.5.x-dev, standard
 #   12.0           Drupal 12.0.0-beta1, demo_umami
+#   12.0-beta2     Drupal 12.0.0-beta2, demo_umami
+#   12.0-rc1       Drupal 12.0.0-rc1, demo_umami
 #   12.0-standard  NOT SUPPORTED (Drupal 12 standard profile ships no content model)
 #
 # 11.5 is not released yet and its branch is not on Packagist, so the entry uses
@@ -64,6 +66,10 @@ case "$SITE" in
 # historical baseline, and do not read its rows as a recommendation: 12.0-beta1 has
 # the vulnerabilities this release fixes.
 12.0-beta2)    DRUPAL_TAG=drupal/recommended-project:12.0.0-beta2; PROFILE=demo_umami ;;
+# 12.0-rc1 is the release candidate after the security beta2.  It is a separate
+# site key so its rows never merge with beta2's: the delta between them is a
+# Drupal change, not a FreeUnit one.
+12.0-rc1)      DRUPAL_TAG=drupal/recommended-project:12.0.0-rc1;   PROFILE=demo_umami ;;
 # 12.0-standard is deliberately absent: Drupal 12's standard profile installs no
 # content types, node view displays or frontpage view (only the demo_umami profile
 # carries them), so the install has no page to serve. Use 12.0, or a recipe.

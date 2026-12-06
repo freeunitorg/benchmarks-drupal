@@ -1,0 +1,31 @@
+job=v7-d120-beta2-vs-rc1
+run_id=v7-d120-beta2-vs-rc1-x86-48t-shared-20261206T132655Z
+host=x86-48t-shared
+date=2026-12-06T13:46:10Z
+workload=drupal-front
+runtime_a=freeunit-1373
+runtime_b=freeunit-1373
+site=12.0-beta2
+db=sqlite
+site_b=12.0-rc1
+db_b=sqlite
+phases=null ab conns=32 dur=10 warm=3 reps=4 rate=
+server_cpus=9,10,11 load_cpus=21,22,23 db_cpus=18
+governor=schedutil
+epp=unknown
+kernel=6.12.114-flatcar
+oha=oha 1.16.0
+perf_image=7d0a00006762
+freeunit_image=1fc8ae786efe
+freeunit_master_sha=c5d71253c36ba03f67620bd2cc08683f7fc70eff
+freeunit_master_image=
+freeunit_master_old_sha=unknown
+freeunit_master_old_image=
+freeunit_master_mid_sha=unknown
+freeunit_master_mid_image=
+fpm_image=c3d2b2e6c0e9
+apache_image=846ed2a38641
+mariadb_image=72b6ab51626b
+issue=https://github.com/freeunitorg/benchmarks-drupal
+expect=the Drupal change between beta2 and rc1, with the runtime held constant
+falsify=a delta inside the null band
