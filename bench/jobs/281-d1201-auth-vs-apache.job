@@ -1,0 +1,22 @@
+# Drupal 12.0.1 logged-in page on x86-perf-a: FreeUnit 1.37.3 against Apache + mod_php.
+# The box has 4 cores and 8 threads: two server CPUs, two load CPUs, one for the database.
+JOB=281-d1201-auth-vs-apache
+ISSUE=https://github.com/freeunitorg/benchmarks-drupal
+PHASES="null ab"
+WORKLOAD=drupal-auth
+RUNTIME_A=freeunit-1373
+RUNTIME_B=apache
+SITE=12.0.1
+DB=mysql
+CONNS=32
+WARM=3
+DUR=10
+REPS=4
+PERF=1
+SERVER_CPUS=0,1
+LOAD_CPUS=2,3
+DB_CPUS=4
+PRIMARY=s_instructions
+NULL_LIMIT_PCT=5
+EXPECT="the runtime cost of a logged-in Drupal 12.0.1 page"
+FALSIFY="a delta inside the null band"

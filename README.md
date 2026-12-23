@@ -19,7 +19,8 @@ instructions per request as the headline metric).
 | workload | request | what it is |
 |---|---|---|
 | `drupal-front` | `GET /` anonymous | page-cache hit: server + cache-bin read + response copy |
-| `drupal-auth` | `GET /` with a session cookie | full render through `dynamic_page_cache` |
+| `drupal-auth` | `GET /` as a logged-in user | full render through `dynamic_page_cache` |
+| `drupal-session` | `GET /` with an anonymous session | the same without a login; older `drupal-auth` runs, see [docs/state.md](docs/state.md) |
 | `wp-front` | `GET /` anonymous | WordPress render: bootstrap, queries, template, no page cache |
 | `wp-cron` | `GET /wp-cron.php?doing_wp_cron=1` | the WordPress HTTP cron path |
 | cron arm A | `drush core:cron` | cold one-shot CLI, the hosting-guide default |
@@ -144,7 +145,8 @@ refuses to go on with anything below 18, so this cannot be re-pinned by accident
   `8ae237d5a32d77bb8a7426d844ce75aeb18583a4e47318f55e17839d865fad8c`;
   a `master` column can be built with `--build-arg FREEUNIT_REF=master` and must
   never share a chart with the tarball.
-* Drupal `drupal/recommended-project:11.4.8` and `12.0.0-beta1`, `demo_umami`,
+* Drupal `drupal/recommended-project:12.0.1` for new runs, `11.4.8` and the 12.0.0
+  pre-releases for the published ones, `demo_umami`,
   `big_pipe` uninstalled, `composer.lock` committed per site.
 * MariaDB `10.11`, one container per run, same for every runtime.
 

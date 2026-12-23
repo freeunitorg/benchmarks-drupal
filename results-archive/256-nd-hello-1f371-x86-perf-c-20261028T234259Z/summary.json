@@ -1,13 +1,13 @@
 {
  "job": "256-nd-hello-1f371",
- "run_id": "256-nd-hello-1f371-andy-HP-20261028T234259Z",
+ "run_id": "256-nd-hello-1f371-x86-perf-c-20261028T234259Z",
  "primary": "s_instructions",
  "null_limit_pct": 5.0,
  "headline": "NO CLAIM php-hello-c32: inside the noise, no claim (B is 0.6 percent less server instructions per request, null band 0.7, 14 of 16 cells agree)",
  "meta": {
   "job": "256-nd-hello-1f371",
-  "run_id": "256-nd-hello-1f371-andy-HP-20261028T234259Z",
-  "host": "andy-HP",
+  "run_id": "256-nd-hello-1f371-x86-perf-c-20261028T234259Z",
+  "host": "x86-perf-c",
   "date": "2026-10-28T23:59:12Z",
   "workload": "php-hello",
   "runtime_a": "freeunit",

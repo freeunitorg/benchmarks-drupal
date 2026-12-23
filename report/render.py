@@ -25,6 +25,9 @@ OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "..", "index.html
 WORKLOAD_TITLE = {
     "drupal-front": "Front page, anonymous (page-cache hit)",
     "drupal-auth": "Front page, authenticated (page cache bypassed)",
+    # Not a job's workload: load_summaries() gives it to drupal-auth runs whose
+    # session turned out to be anonymous.
+    "drupal-session": "Front page, anonymous session (page cache bypassed, not logged in)",
     "symfony-front": "Symfony front page (Twig + one SELECT)",
     "wp-front": "WordPress front page (no page cache)",
     "wp-cron": "WordPress /wp-cron.php (HTTP cron path)",
@@ -48,6 +51,8 @@ SITE_TITLE = {
     # -015, -016), so its rows are the historical baseline, not a recommendation.
     "12.0-beta2": "Drupal 12.0.0-beta2 (security release), demo_umami profile",
     "12.0-rc1": "Drupal 12.0.0-rc1, demo_umami profile",
+    "12.0.1": "Drupal 12.0.1, demo_umami profile",
+    "11.5.1": "Drupal 11.5.1, demo_umami profile",
     "symfony": "Symfony 7.4",
     "hello": "Framework-free PHP",
     "wp": "WordPress",
@@ -171,6 +176,39 @@ def run_label(d):
             f'{runtime_title(m.get("runtime_a"))} vs {runtime_title(m.get("runtime_b"))}')
 
 
+def body_sizes(d):
+    """The page sizes the preflight of a run recorded, as a set of ints."""
+    path = os.path.join(RESULTS, os.path.dirname(d["_path"]), "preflight.txt")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return {int(n) for n in re.findall(r"\bbytes=(\d+)", fh.read())}
+    except OSError:
+        return set()
+
+
+def mark_anonymous_sessions(summaries):
+    """Give drupal-auth runs that never logged in a workload of their own.
+
+    Until 2026-12-24 the kit's login link opened an anonymous session on sites built
+    without drush: the page cache was bypassed, but uid 0 was rendered. A logged-in
+    page carries the account menu and is about 200 bytes longer, so a drupal-auth run
+    whose page has exactly the size of the same site's anonymous page was anonymous.
+    Newer runs cannot do this: the preflight fails on uid 0.
+    """
+    anonymous = {}
+    for d in summaries:
+        m = d.get("meta") or {}
+        if m.get("workload") == "drupal-front":
+            anonymous.setdefault(m.get("site"), set()).update(body_sizes(d))
+    for d in summaries:
+        m = d.get("meta") or {}
+        if m.get("workload") != "drupal-auth":
+            continue
+        sizes = body_sizes(d)
+        if sizes and sizes <= anonymous.get(m.get("site"), set()):
+            m["workload"] = "drupal-session"
+
+
 def load_summaries():
     out = []
     for path in sorted(glob.glob(os.path.join(RESULTS, "*", "summary.json"))):
@@ -181,6 +219,7 @@ def load_summaries():
             continue
         d["_path"] = os.path.relpath(path, RESULTS)
         out.append(d)
+    mark_anonymous_sessions(out)
     # Stable, reader-friendly order: by site, then run id (which carries the time).
     out.sort(key=lambda d: (str((d.get("meta") or {}).get("site", "")), str(d.get("run_id", ""))))
     return out
@@ -553,7 +592,7 @@ STYLE = """
 # own application family page; an unlisted host is filed under arm64, whose primary
 # metric is CPU time because that guest has no PMU. The shared 48-thread node has a
 # PMU, so its runs carry s_instructions and belong with the x86 pages.
-PINNED_HOSTS = {"x86-perf-a", "x86-perf-b", "localhost",
+PINNED_HOSTS = {"x86-perf-a", "x86-perf-b", "x86-perf-c", "localhost",
                 "x86-48t-shared"}
 
 FAMILY_TITLE = {

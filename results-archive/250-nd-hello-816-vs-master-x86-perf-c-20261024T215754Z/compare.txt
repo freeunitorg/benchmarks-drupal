@@ -1,5 +1,5 @@
 NO CLAIM php-hello-c32: inside the noise, no claim (B is 0.1 percent more server instructions per request, null band 0.4, 10 of 16 cells agree)
-job 250-nd-hello-816-vs-master  run 250-nd-hello-816-vs-master-andy-HP-20261024T215754Z  A None ()  B None ()  governor performance/performance  
+job 250-nd-hello-816-vs-master  run 250-nd-hello-816-vs-master-x86-perf-c-20261024T215754Z  A None ()  B None ()  governor performance/performance  
 phase cell           metric                       A mean       B mean   delta%             95% CI   band  agree  verdict
 null  php-hello-c32  s_instructions           214174.145   214291.741    +0.06     [-0.26, +0.37]   0.37   9/16  PASS
 null  php-hello-c32  db_us                         0.000        0.000      n/a                n/a    n/a   0/16  NO DATA
