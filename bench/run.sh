@@ -102,7 +102,7 @@ trap cleanup EXIT
 exec 9>"$RUNROOT/.run.lock"
 flock -n 9 || { echo "run.sh: another bench/run.sh holds the lock" >&2; exit 1; }
 docker rm -f $(docker ps -aq --filter "label=bench-run") >/dev/null 2>&1 || true
-docker rm -f $(docker ps -aq --filter "name=db-bench-" --filter "name=rt-" --filter "name=perf-") >/dev/null 2>&1 || true
+docker rm -f $(docker ps -aq --filter "name=^db-bench-" --filter "name=^rt-" --filter "name=^perf-") >/dev/null 2>&1 || true
 
 echo "$(date -u +%FT%TZ) $$ $(whoami) drupal-bench $JOB $RUN_ID" > "$DBCLAIM" 2>/dev/null || true
 cp "$JOBFILE" "$OUTDIR/job.txt"
