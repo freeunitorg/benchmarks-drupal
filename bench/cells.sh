@@ -511,7 +511,7 @@ oha_args() {  # conns side -> OHA_A
 # (plan section 3.1). front-auth must bypass the page cache; its dynamic-cache header
 # is recorded on the first and last request (section 3.2).
 preflight() {  # runtime name side -> 0 ok
-    local name=$1 side=${2:-A} hdr code bytes
+    local name=$1 side=${2:-A} hdr code bytes uid=""
     # Use GET headers, not HEAD: the guard must see what the measured requests
     # see. One retry, because the first request on a cold page cache legitimately
     # misses and the cache is then warm for the measured window.
@@ -550,12 +550,18 @@ preflight() {  # runtime name side -> 0 ok
     drupal-front)
         printf '%s' "$hdr" | grep -qi '^x-drupal-cache: HIT' || { log "preflight $name: no page-cache HIT"; return 1; } ;;
     drupal-auth)
-        printf '%s' "$hdr" | grep -qi '^x-drupal-dynamic-cache: ' || log "preflight $name: no dynamic-cache header (recorded)" ;;
+        printf '%s' "$hdr" | grep -qi '^x-drupal-dynamic-cache: ' || log "preflight $name: no dynamic-cache header (recorded)"
+        # An anonymous session bypasses the page cache and carries the same cache
+        # headers as a login, so the headers cannot tell the two apart. The uid in
+        # drupalSettings can: 0, or none, is not an authenticated render.
+        uid=$(curl -s --connect-timeout 2 --max-time 10 -H "Cookie: $sidehdr" "$(url_for)" \
+            | grep -oE '"uid":"?[0-9]+' | head -n 1 | tr -cd '0-9')
+        [ "${uid:-0}" != 0 ] || { log "preflight $name: the session is anonymous (uid 0)"; return 1; } ;;
     wp-rest-posts)
         printf '%s' "$hdr" | grep -qi '^content-type: application/json' || { log "preflight $name: REST answer is not application/json"; return 1; } ;;
     esac
     {
-        echo "runtime=$name url=$(url_for) workload=$WORKLOAD http=$code bytes=${bytes:-?}"
+        echo "runtime=$name url=$(url_for) workload=$WORKLOAD http=$code bytes=${bytes:-?}${uid:+ uid=$uid}"
         printf '%s\n' "$hdr" | grep -i '^x-drupal' || true
         # exactly which processes this runtime runs, so the reader can check that
         # both sides of a comparison are counted the same way

@@ -168,6 +168,10 @@ final class BenchCommand extends Command {
 
   /**
    * Prints a one-time login URL for the user.
+   *
+   * The /login suffix is what logs the user in. The bare reset link only opens
+   * an anonymous session and redirects to the reset form, so its cookie bypasses
+   * the page cache while every request is still rendered for uid 0.
    */
   private function loginUrl(string $name): array {
     \Drupal::moduleHandler()->loadInclude('user', 'module');
@@ -177,7 +181,7 @@ final class BenchCommand extends Command {
       throw new \InvalidArgumentException("no user $name");
     }
     $user = reset($found);
-    return ['url' => user_pass_reset_url($user)];
+    return ['url' => user_pass_reset_url($user) . '/login'];
   }
 
   /**

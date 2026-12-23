@@ -505,6 +505,7 @@ machine it is:
 |---|---|
 | `x86-perf-a` | the eight-thread x86 perf box, `powersave` unless noted |
 | `x86-perf-b` | the four-core x86 perf box, `performance` since 2026-11-11 |
+| `x86-perf-c` | the two-core x86 laptop; job names say `nd` |
 | `x86-48t-shared` | the 48-thread node that runs someone else's production work |
 | `aarch64-2c` | the two-OCPU aarch64 box (no PMU, so CPU time is its primary metric) |
 | `unrecorded` | a run from before `meta.txt` carried a host at all |
@@ -725,3 +726,41 @@ the same three jobs (release pair, vs FPM, vs Apache), about an hour on the shar
 The 1.37.x runtime numbers do not need re-taking for it - the runtime is unchanged - but
 the release-pair row must be measured again on the final site, because the `12.0-rc1` row
 is what the index will otherwise keep showing.
+
+## 2026-12-24: Drupal 12.0.1, and the login that was not one
+
+Drupal 12.0.0 was released on 2026-12-11 and 12.0.1 on 2026-12-16. `site-build.sh` knows
+`12.0.1` and `11.5.1`; stable releases use the full version as the site key, so a later patch
+release gets its own rows. Jobs 278 to 283 are the Drupal 12.0.1 cells for x86-perf-a:
+FreeUnit 1.37.3 against nginx + PHP-FPM and against Apache, and 1.37.2 against 1.37.3, each
+on the cached page and on the logged-in page.
+
+**15 of the 20 published `drupal-auth` runs never logged in.** `dr bench login-url` and
+`drupal_cli.php login-url` returned the bare reset link. That link opens an anonymous session
+and redirects to the reset form; only the same URL with `/login` at the end logs the user in
+(drush adds it, so sites built with drush were right). The session cookie still bypasses the
+page cache, and `X-Drupal-Cache: UNCACHEABLE (request policy)` and
+`X-Drupal-Dynamic-Cache: HIT` look the same for uid 0, so every check passed.
+
+The recorded page sizes show which runs are affected: the "authenticated" page has exactly the
+size of the anonymous one.
+
+| site | anonymous page | `drupal-auth` page | runs | logged in |
+|---|---|---|---|---|
+| 11.4 | 34 958 | 35 152 | 4 | yes |
+| 11.4-standard | 12 337 | 12 761 | 1 | yes |
+| 11.4 | 34 958 | 34 958 | 3 | no |
+| 11.5-beta1 | 36 705 | 36 705 | 3 | no |
+| 12.0 (beta1) | 36 705 | 36 705 | 2 | no |
+| 12.0-beta2 | 36 705 | 36 705 | 7 | no |
+
+The numbers stand for what was measured: a full render for an anonymous session, with both
+sides of each job doing the same work. Only the label was wrong. The report now shows these
+runs as "anonymous session", worked out from the page sizes; the raw results are unchanged.
+Sections above that call these cells "authenticated" are to be read the same way.
+
+What changed so it cannot come back: both `login-url` commands return the `/login` link,
+`site-build.sh` checks the uid Drupal prints into the page, and the `drupal-auth` preflight
+fails the cell on uid 0 and records `uid=` in `preflight.txt`.
+
+The four archived `nd` runs carried the machine's own name; they now use `x86-perf-c`.

@@ -11,6 +11,8 @@
 #   12.0           Drupal 12.0.0-beta1, demo_umami
 #   12.0-beta2     Drupal 12.0.0-beta2, demo_umami
 #   12.0-rc1       Drupal 12.0.0-rc1, demo_umami
+#   12.0.1         Drupal 12.0.1, demo_umami (the first supported 12.x to measure)
+#   11.5.1         Drupal 11.5.1, demo_umami
 #   12.0-standard  NOT SUPPORTED (Drupal 12 standard profile ships no content model)
 #
 # 11.5 is not released yet and its branch is not on Packagist, so the entry uses
@@ -70,6 +72,10 @@ case "$SITE" in
 # site key so its rows never merge with beta2's: the delta between them is a
 # Drupal change, not a FreeUnit one.
 12.0-rc1)      DRUPAL_TAG=drupal/recommended-project:12.0.0-rc1;   PROFILE=demo_umami ;;
+# Stable releases carry the full version in the key, so a later patch release gets
+# rows of its own instead of replacing what these measured.
+12.0.1)        DRUPAL_TAG=drupal/recommended-project:12.0.1;       PROFILE=demo_umami ;;
+11.5.1)        DRUPAL_TAG=drupal/recommended-project:11.5.1;       PROFILE=demo_umami ;;
 # 12.0-standard is deliberately absent: Drupal 12's standard profile installs no
 # content types, node view displays or frontpage view (only the demo_umami profile
 # carries them), so the install has no page to serve. Use 12.0, or a recipe.
@@ -359,15 +365,19 @@ LOGIN_URL=$(docker run --rm --network "$NET" \
             DRUPAL_ROOT=/app/web php /run/apps-src/drupal_cli.php login-url '"$BENCH_USER"'
         fi' | tr -d '\r' | grep -o 'http://[^" ]*' | head -1)
 if [ -n "$LOGIN_URL" ]; then
-    # No -L: the one-time link answers 302 with the session cookie, and following
-    # the redirect lands on the reset form, which deletes that cookie again.
+    # No -L: the login route answers 302 with the session cookie, which is all the
+    # benchmark needs; the account form behind the redirect is not.
     curl -s -c "$SITEDIR/cookie.txt" -o /dev/null "$LOGIN_URL" || true
     COOKIE=$(awk '($1 ~ /^#HttpOnly_/ || $1 !~ /^#/) && NF >= 7 { printf "%s=%s; ", $6, $7 }' "$SITEDIR/cookie.txt")
-    hdrs=$(curl -s -D - -o /dev/null -H "Cookie: $COOKIE" "http://127.0.0.1:$PORT/")
+    # Headers and body: the cache headers look the same for an anonymous session, so
+    # only the uid that Drupal prints into drupalSettings proves the login.
+    page=$(curl -s -i -H "Cookie: $COOKIE" "http://127.0.0.1:$PORT/")
     if [ -z "$COOKIE" ]; then
         echo "site-build: WARNING the login link set no cookie; drupal-auth will not authenticate" | tee -a "$SITEDIR/meta.txt"
-    elif printf '%s' "$hdrs" | grep -qi '^x-drupal-dynamic-cache:'; then
-        echo "site-build: auth cookie verified (session cookie plus dynamic cache header)" | tee -a "$SITEDIR/meta.txt"
+    elif ! grep -qE '"uid":"?[1-9]' <<<"$page"; then
+        echo "site-build: WARNING the session is anonymous (uid 0); drupal-auth will not authenticate" | tee -a "$SITEDIR/meta.txt"
+    elif grep -qi '^x-drupal-dynamic-cache:' <<<"$page"; then
+        echo "site-build: auth cookie verified (logged-in uid plus dynamic cache header)" | tee -a "$SITEDIR/meta.txt"
     else
         echo "site-build: WARNING a cookie was stored but the render path did not show it" | tee -a "$SITEDIR/meta.txt"
     fi

@@ -252,7 +252,9 @@ switch ($cmd) {
             fail("no user $name");
         }
         $user = reset($found);
-        echo json_encode(['url' => user_pass_reset_url($user)]) . "\n";
+        // The bare link opens an anonymous session (uid 0) and shows the reset
+        // form; only the /login route logs the user in.
+        echo json_encode(['url' => user_pass_reset_url($user) . '/login']) . "\n";
         break;
 
     case 'cache-rebuild':

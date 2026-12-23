@@ -1,5 +1,5 @@
 NO CLAIM php-hello-c32: inside the noise, no claim (B is 0.2 percent more server cycles per request, null band 0.8, 9 of 16 cells agree)
-job 253-nd-hello-827-case  run 253-nd-hello-827-case-andy-HP-20261027T103358Z  A None ()  B None ()  governor performance/performance  
+job 253-nd-hello-827-case  run 253-nd-hello-827-case-x86-perf-c-20261027T103358Z  A None ()  B None ()  governor performance/performance  
 phase cell           metric                       A mean       B mean   delta%             95% CI   band  agree  verdict
 null  php-hello-c32  s_cycles                 340510.348   341889.024    +0.41     [+0.01, +0.80]   0.80   9/16  PASS
 null  php-hello-c32  db_us                         0.000        0.000      n/a                n/a    n/a   0/16  NO DATA
