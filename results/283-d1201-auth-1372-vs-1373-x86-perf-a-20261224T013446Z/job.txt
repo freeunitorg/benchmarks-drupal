@@ -1,0 +1,22 @@
+# Drupal 12.0.1 logged-in page on x86-perf-a: the release pair.
+# The box has 4 cores and 8 threads: two server CPUs, two load CPUs, one for the database.
+JOB=283-d1201-auth-1372-vs-1373
+ISSUE=https://github.com/freeunitorg/benchmarks-drupal
+PHASES="null ab"
+WORKLOAD=drupal-auth
+RUNTIME_A=freeunit-1372
+RUNTIME_B=freeunit-1373
+SITE=12.0.1
+DB=mysql
+CONNS=32
+WARM=3
+DUR=10
+REPS=4
+PERF=1
+SERVER_CPUS=0,1
+LOAD_CPUS=2,3
+DB_CPUS=4
+PRIMARY=s_instructions
+NULL_LIMIT_PCT=5
+EXPECT="1.37.3 carries no per-request cost change against 1.37.2"
+FALSIFY="a delta outside the null band"
