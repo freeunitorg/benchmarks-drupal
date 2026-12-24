@@ -1,4 +1,4 @@
-# Drupal 12 cached page on pro4s-2 (x86-perf-a), the same cell as v2-d12front.
+# Drupal 12 cached page on x86-perf-a, the same cell as v2-d12front.
 JOB=v5-d12front
 ISSUE=https://github.com/freeunitorg/benchmarks-drupal
 PHASES="null ab"
