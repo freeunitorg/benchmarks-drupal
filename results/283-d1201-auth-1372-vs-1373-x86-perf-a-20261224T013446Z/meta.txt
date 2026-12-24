@@ -1,0 +1,37 @@
+job=283-d1201-auth-1372-vs-1373
+run_id=283-d1201-auth-1372-vs-1373-x86-perf-a-20261224T013446Z
+host=x86-perf-a
+date=2026-12-24T01:54:16Z
+workload=drupal-auth
+runtime_a=freeunit-1372
+runtime_b=freeunit-1373
+site=12.0.1
+db=mysql
+phases=null ab conns=32 dur=10 warm=3 reps=4 rate=
+server_cpus=0,1 load_cpus=2,3 db_cpus=4
+governor=performance
+epp=performance
+kernel=6.8.0-155-generic
+oha=oha 1.16.0
+perf_image=8dca44ef7d79
+freeunit_image=e55a108680ca
+runtime_a_image=9514a9c3dc23
+runtime_b_image=befa2f770197
+freeunit_master_sha=c5d71253c36ba03f67620bd2cc08683f7fc70eff
+freeunit_master_image=aef1be8f4b56
+freeunit_master_old_sha=8492d5ee43a99a8f1504598ed44d046b61d85131
+freeunit_master_old_image=
+freeunit_master_mid_sha=dc30c8a7e76fe86f8063ce7eafcefc285137629a
+freeunit_master_mid_image=
+fpm_image=2c9ebfdbeab8
+apache_image=52a14daf3d31
+mariadb_image=d769e3796082
+issue=https://github.com/freeunitorg/benchmarks-drupal
+expect=1.37.3 carries no per-request cost change against 1.37.2
+falsify=a delta outside the null band
+tag=drupal/recommended-project:12.0.1 drupal=12.0.1 php=8.5.11 profile=demo_umami drush=0 composer_opt=1 preload=0
+site-build: auth cookie verified (logged-in uid plus dynamic cache header)
+site=12.0.1
+runroot=/data/projects/benchmarks-drupal/run
+installed=2026-12-23T23:58:22Z
+user=bench-user
