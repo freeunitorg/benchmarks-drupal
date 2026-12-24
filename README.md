@@ -102,6 +102,9 @@ chart.
    at least 3 of 4 adjacent slot pairs agreeing.
 3. `NOISY` is a result, not a retry ticket. `INVALID` means a non-200 answer, an
    alert in the runtime log, or a missing page-cache `HIT` in preflight.
+4. Do not compare **Apache's latency** with the others: its image has 20 workers and
+   the load 32 connections, so some connections wait for a worker and drop out of
+   the median. See [docs/state.md](docs/state.md).
 
 ## WordPress
 

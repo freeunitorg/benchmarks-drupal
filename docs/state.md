@@ -763,4 +763,49 @@ What changed so it cannot come back: both `login-url` commands return the `/logi
 `site-build.sh` checks the uid Drupal prints into the page, and the `drupal-auth` preflight
 fails the cell on uid 0 and records `uid=` in `preflight.txt`.
 
-The four archived `nd` runs carried the machine's own name; they now use `x86-perf-c`.
+Four archived runs carried a machine's own name; they now use the label `x86-perf-c`.
+
+### Results of jobs 278 to 283
+
+All six are valid on the first attempt: 64 cells each, no errors, no alerts. The logged-in
+page was checked in every preflight (`uid=10`, 36 922 bytes; the cached page is 36 731).
+Server instructions per request, B against A; plus means that B needs more.
+
+| job | A | B | page | delta | 95% CI | null band | verdict |
+|---|---|---|---|---|---|---|---|
+| 278 | 1.37.3 | nginx + PHP-FPM | cached | **+11.40 %** | +11.30, +11.49 | 0.08 | CLAIM |
+| 279 | 1.37.3 | Apache | cached | **+75.16 %** | +75.11, +75.21 | 0.13 | CLAIM |
+| 280 | 1.37.3 | nginx + PHP-FPM | logged in | -0.07 % | -0.12, -0.02 | 0.07 | NO CLAIM |
+| 281 | 1.37.3 | Apache | logged in | **+5.11 %** | +5.09, +5.13 | 0.02 | CLAIM |
+| 282 | 1.37.2 | 1.37.3 | cached | -0.05 % | -0.13, +0.03 | 0.07 | NO CLAIM |
+| 283 | 1.37.2 | 1.37.3 | logged in | +0.03 % | -0.03, +0.08 | 0.15 | NO CLAIM |
+
+| job | rps A / B | server CPU per request, us A / B | p50, ms A / B |
+|---|---|---|---|
+| 278 | 698.9 / 668.8 | 2738 / 2954 | 45.8 / 47.6 |
+| 279 | 696.6 / 565.4 | 2741 / 3522 | 46.0 / 35.3 (see below) |
+| 280 | 84.8 / 85.8 | 22602 / 21848 | 372 / 364 |
+| 281 | 84.4 / 82.5 | 22653 / 23435 | 372 / 241 (see below) |
+| 282 | 697.3 / 698.0 | 2739 / 2734 | 45.9 / 45.9 |
+| 283 | 84.2 / 83.5 | 22611 / 22680 | 374 / 376 |
+
+* On the logged-in page FreeUnit and PHP-FPM retire the same number of instructions, but
+  PHP-FPM needs 3.3 % less server CPU time (CLAIM, band 0.47) and 3.35 % fewer cycles. The
+  throughput difference is inside the noise.
+* **Do not compare Apache's latency with the others.** The prefork image has 20 workers with
+  keep-alive and the load has 32 connections, so 12 connections appear to wait for a worker
+  for most of the window. The figures fit: the p50 equals 20 connections divided by the rps
+  (35.4 and 242 ms), FreeUnit's equals 32 divided by the rps, and Apache's logged-in p99 is
+  10.3 s, the length of the window. This is a deduction, not a separate test. It applies to
+  every Apache run at c32 with this image. Instructions per request should not be affected.
+
+Conditions, not all of which `meta.txt` can record:
+
+* CPU frequency fixed at 3.5 GHz with turbo off, governor and EPP `performance`; 12 samples
+  of CPUs 0 to 4 under load read 3.499 to 3.500 GHz, one CPU once 3.379. Earlier runs on this
+  box used `powersave`, so their times and rates are not comparable with these.
+* 37 containers of other projects were stopped for the series; 17 others kept running (13
+  mail catchers, a proxy, three monitoring ones) plus three idle ones of the kit. The box was
+  put back afterwards.
+* The database is pinned to CPU 4, the sibling thread of server CPU 0. Both sides of a job
+  share that cost, but it can shift absolute times and rates.
