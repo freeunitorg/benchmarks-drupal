@@ -796,14 +796,16 @@ Server instructions per request, B against A; plus means that B needs more.
   keep-alive and the load has 32 connections, so 12 connections appear to wait for a worker
   for most of the window. The figures fit: the p50 equals 20 connections divided by the rps
   (35.4 and 242 ms), FreeUnit's equals 32 divided by the rps, and Apache's logged-in p99 is
-  10.3 s, the length of the window. This is a deduction, not a separate test. It applies to
-  every Apache run at c32 with this image. Instructions per request should not be affected.
+  10.3 s, the length of the window. This is a deduction, not a separate test. The earlier
+  Apache cached-page runs at c32 on the small boxes (03, 84, 85, 107) show the same
+  relation, so their latency columns need the same care. Instructions per request should not be affected.
 
 Conditions, not all of which `meta.txt` can record:
 
 * CPU frequency fixed at 3.5 GHz with turbo off, governor and EPP `performance`; 12 samples
-  of CPUs 0 to 4 under load read 3.499 to 3.500 GHz, one CPU once 3.379. Earlier runs on this
-  box used `powersave`, so their times and rates are not comparable with these.
+  of CPUs 0 to 4 under load read 3.499 to 3.500 GHz, one CPU once 3.379. Almost all
+  earlier runs on this box used `powersave` (two `v5` runs used `performance`), so their
+  times and rates are not comparable with these.
 * 37 containers of other projects were stopped for the series; 17 others kept running (13
   mail catchers, a proxy, three monitoring ones) plus three idle ones of the kit. The box was
   put back afterwards.
