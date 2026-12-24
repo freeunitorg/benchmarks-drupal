@@ -612,7 +612,7 @@ artefact on the shared VPS and only the repeat is kept. The first attempt on tha
 was INVALID (2 cells `bad=1`, worker recycle at `limits.requests: 10000`); the hello
 configs now use 1000000, as the tuned cell always did.
 
-The separate plain-PHP harness (`bench-release.sh`, router CPU per request, pro4s-2)
+The separate plain-PHP harness (`bench-release.sh`, router CPU per request, x86-perf-a)
 agrees: null gate -1.02 % +/-2.74 %, normal -0.55 % +/-2.62 %, swap +1.16 % +/-5.41 %,
 crossover -0.19 % [-3.63, +3.25] - NO DIFFERENCE. Its host note: the box idles to
 800 MHz even under the `performance` governor, so cycles and CPU time are weak there
@@ -744,6 +744,9 @@ page cache, and `X-Drupal-Cache: UNCACHEABLE (request policy)` and
 
 The recorded page sizes show which runs are affected: the "authenticated" page has exactly the
 size of the anonymous one.
+
+The same holds in `results-archive/`, which is not published: 32 of its 33 `drupal-auth` runs
+have the anonymous size. The exception is `17-front-auth-master-vs-fpm-11.4` (35 152).
 
 | site | anonymous page | `drupal-auth` page | runs | logged in |
 |---|---|---|---|---|
